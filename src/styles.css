@@ -375,7 +375,6 @@ svg {
 }
 
 .msg--ai,
-.msg--captain,
 .msg--doctor,
 .msg--unknown {
   color: var(--ink);
@@ -385,10 +384,6 @@ svg {
 
 .msg--ai .msg__prefix {
   color: var(--ai);
-}
-
-.msg--captain .msg__prefix {
-  color: var(--accent);
 }
 
 .msg--doctor .msg__prefix {
@@ -1221,7 +1216,6 @@ html[data-theme="light"] .dialog::backdrop {
   }
 
   .msg--ai,
-  .msg--captain,
   .msg--doctor,
   .msg--unknown {
     font-size: 17.5px;

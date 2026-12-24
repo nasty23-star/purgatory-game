@@ -55,7 +55,6 @@
 
 ```sh
 pnpm install
-pnpm dev      # собрать index.html и запустить локальный Vite
 pnpm build    # только собрать index.html из src/
 pnpm test     # содержимое сценария, движок и DOM-интеграция
 pnpm test:e2e # Playwright: реальные прохождения в браузере

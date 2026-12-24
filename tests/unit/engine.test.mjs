@@ -11,6 +11,7 @@ import {
   startNewGame,
   timeout,
 } from "../../src/engine.js";
+import { TO_HUB_WITH_DOCTOR } from "../helpers/routes.mjs";
 
 function choiceIds(state) {
   return availableChoices(state).map((choice) => choice.id);
@@ -18,7 +19,9 @@ function choiceIds(state) {
 
 function step(state, action) {
   if (action === "timeout") return timeout(state, 1);
-  if (action === "continue") return continueGame(state, 1);
+  if (action === "continue" || action === "skip") {
+    return continueGame(state, 1);
+  }
   return choose(state, action, 1);
 }
 
@@ -28,21 +31,7 @@ function play(actions) {
   return state;
 }
 
-const toHubWithDoctor = () =>
-  play([
-    "continue",
-    "open", // +1 doubt, protocol
-    "continue",
-    "continue",
-    "archive", // +1 doubt, earth
-    "continue",
-    "continue",
-    "doctor", // +2 doubt, awakenedDoctor
-    "continue",
-    "continue",
-    "continue",
-    "continue",
-  ]);
+const toHubWithDoctor = () => play(TO_HUB_WITH_DOCTOR);
 
 test("a fresh game starts in the first scene with an act divider only once", () => {
   const initial = createEmptyState(0);
@@ -143,20 +132,7 @@ test("hostility closes the trust-based dialogue options", () => {
 });
 
 test("the doctor path enables the Council ending and adds the farewell record", () => {
-  let state = play([
-    "continue",
-    "open",
-    "continue",
-    "continue",
-    "archive",
-    "continue",
-    "continue",
-    "doctor",
-    "continue",
-    "continue",
-    "continue",
-    "continue",
-  ]);
+  let state = toHubWithDoctor();
 
   assert.equal(state.nodeId, "act4.hub");
   state = choose(state, "leave", 1);
@@ -169,20 +145,7 @@ test("the doctor path enables the Council ending and adds the farewell record", 
 });
 
 test("a new game resets all progress", () => {
-  const finished = play([
-    "continue",
-    "open",
-    "continue",
-    "continue",
-    "archive",
-    "continue",
-    "continue",
-    "doctor",
-    "continue",
-    "continue",
-    "continue",
-    "continue",
-  ]);
+  const finished = toHubWithDoctor();
   const restarted = startNewGame(0);
   assert.equal(finished.nodeId, "act4.hub");
   assert.equal(restarted.nodeId, "act1.arrival");

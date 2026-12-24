@@ -1,5 +1,5 @@
 import { STORY } from "./story.js";
-import { I18N } from "./i18n.js";
+import { I18N, messagePrefix } from "./i18n.js";
 import {
   pick,
   startNewGame,
@@ -113,19 +113,6 @@ function initialLang() {
 function initialTheme() {
   const saved = readStorage(THEME_KEY);
   return saved === "light" || saved === "dark" ? saved : "dark";
-}
-
-function messagePrefix(cls, label) {
-  const prefixes = {
-    system: label.prefixSystem,
-    ai: label.prefixAi,
-    captain: label.prefixCaptain,
-    doctor: label.prefixDoctor,
-    unknown: label.prefixUnknown,
-    danger: label.prefixDanger,
-    warning: label.prefixWarning,
-  };
-  return prefixes[cls] ?? label.prefixSystem;
 }
 
 function showToast(message) {
@@ -331,7 +318,7 @@ function createMessageElement(event) {
   message.className = `msg msg--${event.cls}`;
   const prefix = document.createElement("span");
   prefix.className = "msg__prefix";
-  prefix.textContent = messagePrefix(event.cls, copy.exportDoc);
+  prefix.textContent = messagePrefix(event.cls, lang);
   message.append(prefix, document.createTextNode(pick(event.text, lang)));
   return message;
 }

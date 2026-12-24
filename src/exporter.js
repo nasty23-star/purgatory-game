@@ -1,4 +1,5 @@
 import { pick } from "./engine.js";
+import { messagePrefix } from "./i18n.js";
 import { STORY } from "./story.js";
 
 const RULE_WIDTH = 64;
@@ -14,19 +15,6 @@ function formatTime(timestamp, lang) {
     second: "2-digit",
     hour12: false,
   }).format(new Date(timestamp));
-}
-
-function prefixFor(cls, doc) {
-  const prefixes = {
-    danger: doc.prefixDanger,
-    warning: doc.prefixWarning,
-    ai: doc.prefixAi,
-    captain: doc.prefixCaptain,
-    doctor: doc.prefixDoctor,
-    unknown: doc.prefixUnknown,
-    system: doc.prefixSystem,
-  };
-  return prefixes[cls] ?? doc.prefixSystem;
 }
 
 export function getOutcomeRows(state, lang, ui) {
@@ -116,7 +104,7 @@ export function buildExportText(state, lang, ui) {
 
     if (event.kind === "message") {
       lines.push(
-        `[${formatTime(event.at, lang)}] ${prefixFor(event.cls, doc)} ${pick(event.text, lang)}`,
+        `[${formatTime(event.at, lang)}] ${messagePrefix(event.cls, lang)} ${pick(event.text, lang)}`,
       );
       continue;
     }

@@ -392,7 +392,6 @@ svg {
 }
 
 .msg--ai,
-.msg--captain,
 .msg--doctor,
 .msg--unknown {
   color: var(--ink);
@@ -402,10 +401,6 @@ svg {
 
 .msg--ai .msg__prefix {
   color: var(--ai);
-}
-
-.msg--captain .msg__prefix {
-  color: var(--accent);
 }
 
 .msg--doctor .msg__prefix {
@@ -1238,7 +1233,6 @@ html[data-theme="light"] .dialog::backdrop {
   }
 
   .msg--ai,
-  .msg--captain,
   .msg--doctor,
   .msg--unknown {
     font-size: 17.5px;
@@ -2862,7 +2856,6 @@ const ru = {
     prefixWarning: "[ТРЕВОГА]",
     prefixSystem: "[СИСТЕМА]",
     prefixAi: "ПАСТОР",
-    prefixCaptain: "КАПИТАН",
     prefixDoctor: "ДОКТОР",
     prefixUnknown: "???",
   },
@@ -2959,13 +2952,25 @@ const en = {
     prefixWarning: "[ALERT]",
     prefixSystem: "[SYSTEM]",
     prefixAi: "PASTOR",
-    prefixCaptain: "CAPTAIN",
     prefixDoctor: "DOCTOR",
     prefixUnknown: "???",
   },
 };
 
 const I18N = { ru, en };
+
+function messagePrefix(cls, lang) {
+  const doc = I18N[lang].exportDoc;
+  const prefixes = {
+    system: doc.prefixSystem,
+    ai: doc.prefixAi,
+    doctor: doc.prefixDoctor,
+    unknown: doc.prefixUnknown,
+    danger: doc.prefixDanger,
+    warning: doc.prefixWarning,
+  };
+  return prefixes[cls] ?? doc.prefixSystem;
+}
 
 /* --- engine.js --- */
 const COUNTERS = ["obedience", "doubt", "trust"];
@@ -2998,10 +3003,6 @@ function cloneState(state) {
     journals: [...state.journals],
     history: [...state.history],
   };
-}
-
-function hasJournal(state, journalId) {
-  return state.journals.includes(journalId);
 }
 
 function journalEntries(state) {
@@ -3078,11 +3079,6 @@ function availableChoices(state) {
   return (node.choices ?? []).filter((choice) => !choice.when || choice.when(state));
 }
 
-function canContinue(state) {
-  const node = getNode(state);
-  return Boolean(node && !node.ending && node.next);
-}
-
 function choose(state, choiceId, now = Date.now()) {
   const choice = availableChoices(state).find((item) => item.id === choiceId);
   if (!choice) {
@@ -3138,19 +3134,6 @@ function formatTime(timestamp, lang) {
     second: "2-digit",
     hour12: false,
   }).format(new Date(timestamp));
-}
-
-function prefixFor(cls, doc) {
-  const prefixes = {
-    danger: doc.prefixDanger,
-    warning: doc.prefixWarning,
-    ai: doc.prefixAi,
-    captain: doc.prefixCaptain,
-    doctor: doc.prefixDoctor,
-    unknown: doc.prefixUnknown,
-    system: doc.prefixSystem,
-  };
-  return prefixes[cls] ?? doc.prefixSystem;
 }
 
 function getOutcomeRows(state, lang, ui) {
@@ -3240,7 +3223,7 @@ function buildExportText(state, lang, ui) {
 
     if (event.kind === "message") {
       lines.push(
-        `[${formatTime(event.at, lang)}] ${prefixFor(event.cls, doc)} ${pick(event.text, lang)}`,
+        `[${formatTime(event.at, lang)}] ${messagePrefix(event.cls, lang)} ${pick(event.text, lang)}`,
       );
       continue;
     }
@@ -3369,19 +3352,6 @@ function initialLang() {
 function initialTheme() {
   const saved = readStorage(THEME_KEY);
   return saved === "light" || saved === "dark" ? saved : "dark";
-}
-
-function messagePrefix(cls, label) {
-  const prefixes = {
-    system: label.prefixSystem,
-    ai: label.prefixAi,
-    captain: label.prefixCaptain,
-    doctor: label.prefixDoctor,
-    unknown: label.prefixUnknown,
-    danger: label.prefixDanger,
-    warning: label.prefixWarning,
-  };
-  return prefixes[cls] ?? label.prefixSystem;
 }
 
 function showToast(message) {
@@ -3587,7 +3557,7 @@ function createMessageElement(event) {
   message.className = `msg msg--${event.cls}`;
   const prefix = document.createElement("span");
   prefix.className = "msg__prefix";
-  prefix.textContent = messagePrefix(event.cls, copy.exportDoc);
+  prefix.textContent = messagePrefix(event.cls, lang);
   message.append(prefix, document.createTextNode(pick(event.text, lang)));
   return message;
 }

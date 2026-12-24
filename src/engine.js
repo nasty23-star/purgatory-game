@@ -32,10 +32,6 @@ function cloneState(state) {
   };
 }
 
-export function hasJournal(state, journalId) {
-  return state.journals.includes(journalId);
-}
-
 export function journalEntries(state) {
   return STORY.journals
     ? [...state.journals].sort((a, b) => STORY.journals[a].order - STORY.journals[b].order)
@@ -108,11 +104,6 @@ export function getNode(state) {
 export function availableChoices(state) {
   const node = getNode(state);
   return (node.choices ?? []).filter((choice) => !choice.when || choice.when(state));
-}
-
-export function canContinue(state) {
-  const node = getNode(state);
-  return Boolean(node && !node.ending && node.next);
 }
 
 export function choose(state, choiceId, now = Date.now()) {

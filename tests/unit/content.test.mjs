@@ -188,31 +188,3 @@ test("all nodes, choices, timers, journals and endings are reachable", () => {
   assert.deepEqual(reachedChoices, declaredChoices);
   assert.deepEqual(reachedTimers, declaredTimers);
 });
-
-test("conditional dialogue requires the counters and flags it advertises", () => {
-  const extraChoice = (state, nodeId, choiceId) =>
-    availableChoices(state).some((choice) => state.nodeId === nodeId && choice.id === choiceId);
-
-  let state = startNewGame(0);
-  state = continueGame(state, 1); // act1.decision
-  state = choose(state, "open", 2); // +1 doubt, protocol
-  state = continueGame(state, 3); // act2.arrival
-  state = continueGame(state, 4); // act2.decision
-  state = choose(state, "archive", 5); // +1 doubt, earth
-  state = continueGame(state, 6); // act3.arrival
-  state = continueGame(state, 7); // act3.decision
-
-  assert.equal(state.nodeId, "act3.decision");
-  assert.ok(extraChoice(state, "act3.decision", "doctor"));
-  state = choose(state, "doctor", 8); // +2 doubt, doctor flag
-  state = continueGame(state, 9); // act3.blackout
-  state = continueGame(state, 10); // act3.aftermath
-  state = continueGame(state, 11); // act4.arrival
-  state = continueGame(state, 12); // act4.hub
-
-  assert.equal(state.nodeId, "act4.hub");
-  assert.equal(state.doubt, 4);
-  assert.equal(state.obedience, 0);
-  assert.ok(extraChoice(state, "act4.hub", "doubt"));
-  assert.ok(!extraChoice(state, "act4.hub", "order"));
-});

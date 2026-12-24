@@ -89,7 +89,6 @@ const ru = {
     prefixWarning: "[ТРЕВОГА]",
     prefixSystem: "[СИСТЕМА]",
     prefixAi: "ПАСТОР",
-    prefixCaptain: "КАПИТАН",
     prefixDoctor: "ДОКТОР",
     prefixUnknown: "???",
   },
@@ -186,10 +185,22 @@ const en = {
     prefixWarning: "[ALERT]",
     prefixSystem: "[SYSTEM]",
     prefixAi: "PASTOR",
-    prefixCaptain: "CAPTAIN",
     prefixDoctor: "DOCTOR",
     prefixUnknown: "???",
   },
 };
 
 export const I18N = { ru, en };
+
+export function messagePrefix(cls, lang) {
+  const doc = I18N[lang].exportDoc;
+  const prefixes = {
+    system: doc.prefixSystem,
+    ai: doc.prefixAi,
+    doctor: doc.prefixDoctor,
+    unknown: doc.prefixUnknown,
+    danger: doc.prefixDanger,
+    warning: doc.prefixWarning,
+  };
+  return prefixes[cls] ?? doc.prefixSystem;
+}

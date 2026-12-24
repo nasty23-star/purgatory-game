@@ -4,6 +4,8 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { COUNCIL_PATH, PROTOCOL_PATH, REBEL_PATH, TO_HUB_WITH_DOCTOR } from "../helpers/routes.mjs";
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const indexPath = path.join(root, "index.html");
 
@@ -103,40 +105,6 @@ async function play(document, actions) {
   for (const action of actions) await step(document, action);
 }
 
-const toHubWithDoctor = [
-  "continue",
-  "open",
-  "continue",
-  "continue",
-  "archive",
-  "continue",
-  "continue",
-  "doctor",
-  "continue",
-  "skip",
-  "continue",
-  "continue",
-];
-
-const protocolPath = [
-  "continue",
-  "ignore",
-  "continue",
-  "continue",
-  "obey",
-  "continue",
-  "continue",
-  "isolate",
-  "continue",
-  "skip",
-  "continue",
-  "continue",
-  "leave",
-  "continue",
-  "continue",
-  "protocol",
-];
-
 test("the built page boots, opens a record and renders it in the archive", (t) => {
   const { document, errors } = loadGame(t);
 
@@ -171,7 +139,7 @@ test("the built page boots, opens a record and renders it in the archive", (t) =
 test("switching the language at the hub keeps the same state and history", async (t) => {
   const { document, errors } = loadGame(t);
 
-  await play(document, [...toHubWithDoctor, "who", "continue"]);
+  await play(document, [...TO_HUB_WITH_DOCTOR, "who", "continue"]);
   assert.equal(document.querySelector("#choice-prompt").textContent, "Что спросить у голоса?");
 
   const before = {
@@ -254,13 +222,9 @@ test("opening a dialog pauses the countdown and closing it resumes the clock", a
 
 test("each of the three endings can be reached through the rendered controls", async (t) => {
   for (const [pathActions, expectedTitle, expectedCrew] of [
-    [protocolPath, "Тишина по расписанию", "1 200 колонистов погибли"],
-    [[...protocolPath.slice(0, -1), "rebel"], "Конец вахты", "1 200 колонистов разбужены"],
-    [
-      [...toHubWithDoctor, "leave", "continue", "continue", "council"],
-      "Третья подпись",
-      "1 200 спят под надзором Совета",
-    ],
+    [PROTOCOL_PATH, "Тишина по расписанию", "1 200 колонистов погибли"],
+    [REBEL_PATH, "Конец вахты", "1 200 колонистов разбужены"],
+    [COUNCIL_PATH, "Третья подпись", "1 200 спят под надзором Совета"],
   ]) {
     const { document, errors } = loadGame(t);
     await play(document, pathActions);

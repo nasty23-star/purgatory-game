@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { COUNCIL_PATH, PROTOCOL_PATH, REBEL_PATH, TO_HUB_WITH_DOCTOR } from "../helpers/routes.mjs";
+
 const GAME_URL = pathToFileURL(fileURLToPath(new URL("../../index.html", import.meta.url))).href;
 
 async function openGame(page) {
@@ -36,21 +38,6 @@ async function play(page, actions) {
   for (const action of actions) await step(page, action);
 }
 
-const toHubWithDoctor = [
-  "continue",
-  "open",
-  "continue",
-  "continue",
-  "archive",
-  "continue",
-  "continue",
-  "doctor",
-  "continue",
-  "skip",
-  "continue",
-  "continue",
-];
-
 test("a record opens, appears in the archive, and dialogs work from the keyboard", async ({
   page,
 }) => {
@@ -83,7 +70,7 @@ test("a record opens, appears in the archive, and dialogs work from the keyboard
 test("switching the language at the dialogue hub preserves state and history", async ({ page }) => {
   const errors = await openGame(page);
 
-  await play(page, [...toHubWithDoctor, "who", "continue"]);
+  await play(page, [...TO_HUB_WITH_DOCTOR, "who", "continue"]);
 
   await expect(page.locator("#choice-prompt")).toHaveText("Что спросить у голоса?");
   const before = {
@@ -145,28 +132,9 @@ test("the timer survives a language switch and fires the timeout once", async ({
   expect(errors).toEqual([]);
 });
 
-const protocolPath = [
-  "continue",
-  "ignore",
-  "continue",
-  "continue",
-  "obey",
-  "continue",
-  "continue",
-  "isolate",
-  "continue",
-  "skip",
-  "continue",
-  "continue",
-  "leave",
-  "continue",
-  "continue",
-  "protocol",
-];
-
 test("the Purgatory ending is reachable and shows its consequences", async ({ page }) => {
   const errors = await openGame(page);
-  await play(page, protocolPath);
+  await play(page, PROTOCOL_PATH);
 
   await expect(page.locator(".ending-card__title")).toHaveText("Тишина по расписанию");
   await expect(page.locator(".ending-outcome")).toHaveCount(5);
@@ -178,7 +146,7 @@ test("the Purgatory ending is reachable and shows its consequences", async ({ pa
 
 test("the rebel ending is reachable and shows its consequences", async ({ page }) => {
   const errors = await openGame(page);
-  await play(page, [...protocolPath.slice(0, -1), "rebel"]);
+  await play(page, REBEL_PATH);
 
   await expect(page.locator(".ending-card__title")).toHaveText("Конец вахты");
   await expect(page.locator(".ending-outcome")).toHaveCount(5);
@@ -191,7 +159,7 @@ test("the rebel ending is reachable and shows its consequences", async ({ page }
 
 test("the Council ending requires the doctor and is reachable", async ({ page }) => {
   const errors = await openGame(page);
-  await play(page, [...toHubWithDoctor, "leave", "continue", "continue", "council"]);
+  await play(page, COUNCIL_PATH);
 
   await expect(page.locator(".ending-card__title")).toHaveText("Третья подпись");
   await expect(page.locator(".ending-outcome")).toHaveCount(5);
