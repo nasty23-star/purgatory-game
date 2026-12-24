@@ -1,0 +1,8 @@
+# Generated from src/ by scripts/build.mjs.
+index.html
+
+# HTML templates are not supported by this version of oxfmt.
+src/index.template.html
+
+# Generated lockfile.
+pnpm-lock.yaml
