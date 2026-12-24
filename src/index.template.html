@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Короткая научно-фантастическая интерактивная новелла о бортовом ИИ, полумёртвом корабле и выборе без чистого ответа."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b0f13" />
+    <title>Протокол «Чистилище»</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b0f13'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23e1b271' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2391cee2'/%3E%3C/svg%3E"
+    />
+    <style>
+      /*__STYLES__*/
+    </style>
+  </head>
+  <body>
+    <div
+      id="blackout"
+      class="blackout"
+      role="dialog"
+      aria-modal="true"
+      hidden
+    >
+      <div id="blackout-lines" class="blackout__lines" aria-live="polite"></div>
+      <button id="blackout-skip" class="blackout__skip" type="button"></button>
+    </div>
+
+    <div id="game" class="game-shell">
+      <header class="topbar" id="topbar">
+        <div class="topbar__brand">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="16" cy="16" r="4" fill="currentColor" />
+            <path d="M16 1.5v5M16 25.5v5M1.5 16h5M25.5 16h5" stroke="currentColor" stroke-width="1.3" />
+          </svg>
+          <div class="brand-copy">
+            <span id="brand" class="brand-name"></span>
+            <span id="brand-sub" class="brand-sub"></span>
+          </div>
+        </div>
+
+        <div class="act-chip">
+          <span id="act-word" class="act-chip__word"></span>
+          <span id="act-roman" class="act-chip__roman"></span>
+          <span class="act-chip__sep" aria-hidden="true">/</span>
+          <span id="act-name" class="act-chip__name"></span>
+        </div>
+
+        <div id="stats" class="stats" role="group">
+          <span class="stat">
+            <span id="obedience-label" class="stat__label"></span>
+            <span id="obedience-value" class="stat__value" data-counter="obedience">0</span>
+          </span>
+          <span class="stat">
+            <span id="doubt-label" class="stat__label"></span>
+            <span id="doubt-value" class="stat__value" data-counter="doubt">0</span>
+          </span>
+        </div>
+
+        <nav id="tools-nav" class="topbar__tools">
+          <button id="archive-button" class="tool" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v12.5H7.5A2.5 2.5 0 0 1 5 17V4.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8.5 8h6M8.5 11.5h6M7.5 19.5A2.5 2.5 0 0 1 5 17" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span id="archive-label" class="tool__text"></span>
+            <span id="archive-count" class="tool__count">0/4</span>
+          </button>
+
+          <button id="doctor-button" class="tool" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+            </svg>
+            <span id="doctor-button-label" class="tool__text"></span>
+          </button>
+
+          <button id="theme-button" class="tool" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/>
+            </svg>
+            <span id="theme-button-label" class="tool__text"></span>
+          </button>
+
+          <button id="export-button" class="tool" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 4v11M8 11l4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+            <span id="export-button-label" class="tool__text"></span>
+          </button>
+
+          <button id="lang-button" class="tool tool--lang" type="button"></button>
+        </nav>
+      </header>
+
+      <main class="stage">
+        <div id="log" class="log" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+        <div id="timer-widget" class="timer" role="timer" hidden>
+          <div class="timer__head">
+            <span id="timer-label" class="timer__label"></span>
+            <span id="timer-digits" class="timer__digits"></span>
+          </div>
+          <div
+            id="timer-track"
+            class="timer__track"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="100"
+          >
+            <div id="timer-fill" class="timer__fill"></div>
+          </div>
+        </div>
+
+        <section class="turn">
+          <p id="choice-prompt" class="turn__prompt" hidden></p>
+          <div id="controls" class="controls" role="group"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog
+      id="archive-dialog"
+      class="dialog"
+      aria-labelledby="archive-title"
+      aria-describedby="archive-subtitle"
+    >
+      <div class="dialog__frame">
+        <header class="dialog__head">
+          <h2 id="archive-title" class="dialog__title"></h2>
+          <p id="archive-subtitle" class="dialog__subtitle"></p>
+          <button id="archive-close" class="dialog__close" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M4 4l12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+        </header>
+        <div id="archive-list" class="dialog__body archive-list"></div>
+      </div>
+    </dialog>
+
+    <dialog
+      id="doctor-dialog"
+      class="dialog"
+      aria-labelledby="doctor-title"
+      aria-describedby="doctor-subtitle"
+    >
+      <div class="dialog__frame">
+        <header class="dialog__head">
+          <p id="doctor-subtitle" class="dialog__subtitle dialog__subtitle--first"></p>
+          <h2 id="doctor-title" class="dialog__title"></h2>
+          <button id="doctor-close" class="dialog__close" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M4 4l12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+        </header>
+        <div id="doctor-body" class="dialog__body doctor-body"></div>
+      </div>
+    </dialog>
+
+    <dialog
+      id="export-dialog"
+      class="dialog dialog--wide"
+      aria-labelledby="export-title"
+      aria-describedby="export-subtitle"
+    >
+      <div class="dialog__frame">
+        <header class="dialog__head">
+          <h2 id="export-title" class="dialog__title"></h2>
+          <p id="export-subtitle" class="dialog__subtitle"></p>
+          <button id="export-close" class="dialog__close" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M4 4l12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+        </header>
+        <div class="dialog__body dialog__body--export">
+          <pre id="export-preview" class="export-preview" tabindex="0"></pre>
+          <div class="export-actions">
+            <button id="export-download" class="dialog-button dialog-button--primary" type="button"></button>
+            <button id="export-copy" class="dialog-button" type="button"></button>
+            <button id="export-cancel" class="dialog-button" type="button"></button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      /*__SCRIPT__*/
+    </script>
+  </body>
+</html>

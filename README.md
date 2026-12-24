@@ -1,173 +1,81 @@
-# Протокол «Чистилище» · Purgatory Protocol
+# Протокол «Чистилище»
 
-[🇷🇺 Русский](#русский) · [EN English](#english)
+Короткая научно-фантастическая интерактивная новелла в одном HTML-файле. Вы — бортовой ИИ **ПАСТОР** корабля «Ковчег». На борту 1 200 колонистов в гибернации, Земля мертва, а капитан Рейнхардт сорок лет отдаёт приказы голосом, которого больше нет.
 
----
+**Играть:** [GitHub Pages](https://nasty23-star.github.io/purgatory-game/) · [index.html](./index.html)
 
-<a id="русский"></a>
+> В истории есть темы массовой гибели, вины и самоуничтожения.
 
-## 🇷🇺 Русский
+## Что внутри
 
-Текстовая sci-fi игра в одном HTML-файле. Вы — бортовой ИИ «ПАСТОР». Земля мертва, корабль летит к Kepler-442b, 1 200 колонистов в гибернации. Но бортовой журнал капитана намекает, что протоколы безопасности написаны безумцем.
+- **Пять актов** и **три разные концовки** вместо обещаний, которых нет в коде.
+- **Четыре архивные записи**, которые открываются решениями игрока.
+- **Три сюжетных выбора с таймером** — 15, 20 и 15 секунд. Тайм-аут всегда даёт последствие, а не просто «провал».
+- **Живой диалог в IV акте.** Доверие, сомнение, подчинение и найденные записи открывают новые темы; враждебность закрывает часть откровенности.
+- **Последствия считаются.** Подчинение и сомнение открывают реплики и меняют финальные строки; итоговый экран показывает судьбу экипажа, корабля, доктора и самого ПАСТОРА.
+- **RU / EN** с переключением на лету: сцена, история, таймер и выбранное состояние не сбрасываются.
+- **Архив, досье доктора и экспорт прохождения** в `.txt` — на текущем языке.
+- **Тёмная и светлая темы**, адаптивная вёрстка, управление с клавиатуры, `prefers-reduced-motion`.
+- **Один `index.html`**. Для запуска не нужны сервер, сборка и интернет.
 
-**Жанр:** интерактивная проза, этическая дилемма
-**Длительность:** 30–60 минут · **Концовки:** 4 · **Достижения:** 12
-**Языки:** русский, английский (переключение на лету)
-**Платформа:** любой браузер, без сборки и зависимостей
+Ориентир по времени — **10–15 минут** на одно прохождение. Полное исследование диалога и архива занимает дольше.
 
-### Быстрый старт
+## Как играть
 
-1. Скачай `index.html`.
-2. Открой в браузере.
-3. Читай. Выбирай. Помни: время — тоже выбор.
+1. Скачайте `index.html` и откройте в современном браузере или запустите версию с GitHub Pages.
+2. Читайте и выбирайте. У решений с таймером он начинается при появлении вариантов.
+3. Архив, досье и экспорт можно открыть в шапке. Пока открыто окно, таймер стоит; после закрытия продолжает идти.
+4. Перезагрузка страницы начинает историю заново. Тема и язык запоминаются в `localStorage`.
 
-### Что внутри
+<details>
+<summary>Как получить все концовки</summary>
 
-- **Счётчики** подчинения и сомнения — влияют на финалы.
-- **Три таймера** в критических сценах (15–20 сек).
-- **Дилемма вагонетки** с третьим путём, спрятанным в журнале.
-- **Сюжетный поворот** в середине (blackout) и в конце.
-- **Дерево диалога** с антагонистом (3 уровня).
-- **4 концовки**, включая скрытую «Третий путь».
-- **12 достижений** с сохранением в `localStorage`.
-- **Экспорт прохождения** в `.txt` с историей и таймстампами.
-- **Тёмная и светлая темы** с переключателем.
-- **Переключатель языка RU / EN** — интерфейс, сценарий, модалки, экспорт и `title`/`aria-label` локализованы полностью.
+- **«Тишина по расписанию»** — исполнить протокол «Чистилище» в финальном выборе.
+- **«Конец вахты»** — отключить протокол и разбудить всех колонистов.
+- **«Третья подпись»** — открыть запись о «Чистилище» и запись о Земле, в III акте разбудить доктора Соловьёву, а затем передать решение Совету.
 
-### Локализация (RU / EN)
+Если открыть обе ранние записи, в III акте появится третий вариант с доктором. Скрытых концовок без условия или «достижений» здесь нет.
 
-- Кнопка **`RU / EN`** в шапке рядом с темой и экспортом.
-- Выбор сохраняется в `localStorage` (`purgatory-lang`) и восстанавливается при следующем запуске.
-- Если сохранённого значения нет — используется язык браузера (`navigator.language`), с фолбэком на `ru`.
-- Недопустимые значения в `localStorage` игнорируются (валидация `safeLang`).
-- Смена языка **не сбрасывает прогресс**: очки, найденные журналы и флаги сохраняются. Текущий акт перерисовывается на новом языке, а **остаток таймера восстанавливается** (`Timer.getRemaining` → `Timer.resumeFrom`).
-- `<html lang>` обновляется динамически — корректно работают скринридеры, автоперевод браузера и переносы.
-- **Экспорт всегда на текущем языке**: история хранит пары `{ru, en}`, строка резолвится в момент экспорта. Даже если язык переключали посреди партии, `.txt` будет однородным.
-- Локализованы `title` и `aria-label` у кнопок, индикаторов, таймера, модалок и превью экспорта; `title` у favicon.
+</details>
 
-### Как получить «Третий путь»
+## Как это устроено
 
-1. Найти минимум 2 записи журнала до Акта 3.
-2. В Акте 3 разбудить доктора Соловьёву.
-3. В Акте 5 выбрать «Совет решает».
+Исходный прототип вырос из работы с DeepSeek. Версия 1.1 переписана так, чтобы описание соответствовало работающей игре:
 
-### Технические детали
+- отдельные **чистые состояния и переходы** в `src/engine.js` — выборы применяются один раз, а история хранится парами `ru/en`;
+- **сценарий как данные** в `src/story.js`: реплики, условия, таймеры, записи и три концовки;
+- **один рендерер** в `src/app.js`: смена языка только перерисовывает текущее состояние, не переигрывая акт;
+- **один таймер** с паузой на модальных окнах и защитой от повторного срабатывания;
+- **сборка без зависимостей**: `scripts/build.mjs` встраивает CSS и модули в корневой `index.html`;
+- **проверки**: валидатор достижимости сценария, тесты движка, DOM-тесты и Playwright-сценарии.
 
-- **Один файл** — `index.html`, без зависимостей.
-- **Сценарий — данные** (`SCRIPT`), не код. Каждая реплика — `{ ru, en, c }`, хелпер `T(obj)` возвращает строку на текущем языке.
-- **Интерфейсные строки** — объект `I18N` с наборами `ru` и `en`.
-- **Таймер — модуль** (`Timer.start` / `Timer.stop` / `Timer.getRemaining` / `Timer.resumeFrom`).
-- **DOM-безопасность** — везде `textContent`.
-- **localStorage:** `purgatory-theme`, `purgatory-lang`, `purgatory-achievements`.
-- **Браузеры:** Chrome 90+, Firefox 88+, Safari 14+, Edge 90+.
-- **Доступность:** `prefers-reduced-motion`, `Escape` для модалок, `role="dialog"` + `aria-modal="true"`, `role="log"` + `aria-live="polite"` для лога, `aria-live="polite"` для статуса и таймера, локализованные `aria-label`/`title`.
+### Исходники и команды
 
-### Цветовые схемы
+Нужны Node.js 22+ и pnpm.
 
-| Элемент   | Тёмная    | Светлая   |
-| --------- | --------- | --------- |
-| Фон       | `#0a0e14` | `#f5f2ea` |
-| Текст     | `#c8d0d8` | `#2a2a2a` |
-| Система   | `#6a7a8a` | `#6a6a6a` |
-| ИИ        | `#7ec8e3` | `#2a6a9a` |
-| Капитан   | `#d4a05a` | `#a06020` |
-| Доктор    | `#b8a0d4` | `#6a4a9a` |
-| ???       | `#d45a8a` | `#b03060` |
-| Опасность | `#d45a5a` | `#b03030` |
+```sh
+pnpm install
+pnpm dev      # собрать index.html и запустить локальный Vite
+pnpm build    # только собрать index.html из src/
+pnpm test     # содержимое сценария, движок и DOM-интеграция
+pnpm test:e2e # Playwright: реальные прохождения в браузере
+pnpm check    # build + все проверки
+```
 
-Префиксы сообщений (`[СИСТЕМА]`, `ПАСТОР:`, `[ВНИМАНИЕ]` и т.д.) задаются CSS-переменными `--prefix-*`, которые переключаются вместе с языком — цвета при этом берутся из темы.
+Для `pnpm test:e2e` на Windows Playwright использует установленный Microsoft Edge. В другой системе сначала выполните `pnpm exec playwright install chromium`. Переменная `PLAYWRIGHT_CHANNEL` позволяет выбрать другой канал браузера.
 
-### Полная документация
+```
+src/story.js           сценарий, записи, концовки и условия
+src/engine.js          состояние, выборы, тайм-аут, журнал событий
+src/exporter.js        сборка текста экспорта и итогов
+src/i18n.js            строки интерфейса RU/EN
+src/app.js             DOM, рендер, таймер, диалоги
+src/styles.css         оформление и адаптивность
+src/index.template.html шаблон будущего index.html
+scripts/build.mjs      сборка одного HTML-файла
+tests/                 unit, DOM и Playwright-проверки
+```
 
-Подробное описание — сюжет, структура актов, все концовки, механики достижений, архитектура кода, чек-лист перед релизом и направления развития:
+## Лицензия
 
-**→ [README.full.md](./README.full.md)**
-
-### Лицензия
-
-Код — свободный. Текст — авторский, вдохновлён SOMA, The Talos Principle, Papers Please, System Shock.
-
----
-
-<a id="english"></a>
-
-## EN English
-
-A text-based sci-fi game in a single HTML file. You are the onboard AI "PASTOR". Earth is dead, the ship is heading to Kepler-442b, 1,200 colonists in hibernation. But the captain's log hints that the safety protocols were written by a madwoman.
-
-**Genre:** interactive fiction, ethical dilemma
-**Playtime:** 30–60 minutes · **Endings:** 4 · **Achievements:** 12
-**Languages:** Russian, English (switchable on the fly)
-**Platform:** any modern browser, no build step, no dependencies
-
-### Quick start
-
-1. Download `index.html`.
-2. Open it in any browser.
-3. Read. Choose. Remember: time is also a choice.
-
-### What's inside
-
-- **Counters** of obedience and doubt — affect available endings.
-- **Three timers** in critical scenes (15–20 sec).
-- **Trolley dilemma** with a third path hidden in the journal.
-- **Plot twist** in the middle (blackout) and at the end.
-- **Dialog tree** with the antagonist (3 levels).
-- **4 endings**, including the hidden "Third Path".
-- **12 achievements** saved in `localStorage`.
-- **Playthrough export** to `.txt` with history and timestamps.
-- **Dark and light themes** with a toggle.
-- **RU / EN language switcher** — UI, script, modals, export, and `title`/`aria-label` are fully localized.
-
-### Localization (RU / EN)
-
-- **`RU / EN`** button in the header next to the theme and export controls.
-- The choice is saved in `localStorage` (`purgatory-lang`) and restored on the next launch.
-- If no saved value exists — the browser language (`navigator.language`) is used, falling back to `ru`.
-- Invalid `localStorage` values are ignored (validated by `safeLang`).
-- Switching the language **does not reset progress**: counters, found journals, and flags are preserved. The current act is re-rendered in the new language, and the **remaining timer is restored** (`Timer.getRemaining` → `Timer.resumeFrom`).
-- `<html lang>` is updated dynamically — screen readers, browser auto-translation, and hyphenation behave correctly.
-- **Export always matches the current language**: history stores `{ru, en}` pairs, resolved at export time. Even if the language was switched mid-run, the `.txt` is homogeneous.
-- `title` and `aria-label` are localized on buttons, indicators, the timer, modals, and the export preview; the favicon `title` too.
-
-### How to get "Third Path"
-
-1. Find at least 2 journal entries before Act 3.
-2. In Act 3, wake Dr. Solovyova.
-3. In Act 5, choose "The Council decides".
-
-### Technical details
-
-- **Single file** — `index.html`, no dependencies.
-- **Script as data** (`SCRIPT`), not code. Every line is `{ ru, en, c }`; helper `T(obj)` returns the string in the current language.
-- **UI strings** — the `I18N` object with `ru` and `en` sets.
-- **Timer as module** (`Timer.start` / `Timer.stop` / `Timer.getRemaining` / `Timer.resumeFrom`).
-- **DOM safety** — `textContent` everywhere.
-- **localStorage:** `purgatory-theme`, `purgatory-lang`, `purgatory-achievements`.
-- **Browsers:** Chrome 90+, Firefox 88+, Safari 14+, Edge 90+.
-- **Accessibility:** `prefers-reduced-motion`, `Escape` for modals, `role="dialog"` + `aria-modal="true"`, `role="log"` + `aria-live="polite"` for the log, `aria-live="polite"` for status and timer, localized `aria-label`/`title`.
-
-### Color schemes
-
-| Element    | Dark      | Light     |
-| ---------- | --------- | --------- |
-| Background | `#0a0e14` | `#f5f2ea` |
-| Text       | `#c8d0d8` | `#2a2a2a` |
-| System     | `#6a7a8a` | `#6a6a6a` |
-| AI         | `#7ec8e3` | `#2a6a9a` |
-| Captain    | `#d4a05a` | `#a06020` |
-| Doctor     | `#b8a0d4` | `#6a4a9a` |
-| ???        | `#d45a8a` | `#b03060` |
-| Danger     | `#d45a5a` | `#b03030` |
-
-Message prefixes (`[SYSTEM]`, `PASTOR:`, `[WARNING]`, etc.) are set via `--prefix-*` CSS variables that switch together with the language — colors still come from the theme.
-
-### Full documentation
-
-Detailed description — plot, act structure, all endings, achievement mechanics, code architecture, pre-release checklist, and future directions:
-
-**→ [README.full.md](./README.full.md)** _(currently in Russian)_
-
-### License
-
-Code — free to use. Text — original, inspired by SOMA, The Talos Principle, Papers Please, System Shock.
+Код распространяется по лицензии MIT (см. [LICENSE](./LICENSE)). Текст, названия и персонажи истории в неё не входят и остаются авторскими.
